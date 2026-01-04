@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screenshot Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #262626;
+            gap: 16px;
+        }
+
+        .toolbar-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .toolbar h1 {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .dimensions {
+            font-size: 12px;
+            color: #737373;
+        }
+
+        .page-indicator {
+            font-size: 12px;
+            color: #a3a3a3;
+            display: none;
+        }
+
+        .toolbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-nav {
+            padding: 8px 12px;
+            background: #262626;
+            color: #e5e5e5;
+            display: none;
+        }
+
+        .btn-nav:hover {
+            background: #333333;
+        }
+
+        .btn-primary {
+            background: #e5e5e5;
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            background: #ffffff;
+        }
+
+        .btn-secondary {
+            background: #262626;
+            color: #e5e5e5;
+        }
+
+        .btn-secondary:hover {
+            background: #333333;
+        }
+
+        .preview-container {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            overflow: auto;
+        }
+
+        .preview-wrapper {
+            max-width: 100%;
+            box-shadow: 0 0 0 1px #262626;
+        }
+
+        .preview-wrapper img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #737373;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <div class="toolbar-info">
+            <h1>Screenshot</h1>
+            <span id="dimensions" class="dimensions"></span>
+            <span id="pageIndicator" class="page-indicator"></span>
+        </div>
+        <div class="toolbar-nav">
+            <button id="prevBtn" class="btn btn-nav">← Prev</button>
+            <button id="nextBtn" class="btn btn-nav">Next →</button>
+        </div>
+        <div class="toolbar-actions">
+            <button id="copyBtn" class="btn btn-secondary">Copy</button>
+            <button id="saveJpgBtn" class="btn btn-secondary">JPG</button>
+            <button id="savePngBtn" class="btn btn-primary">PNG</button>
+            <button id="saveAllBtn" class="btn btn-secondary" style="display: none;">All</button>
+        </div>
+    </div>
+
+    <div class="preview-container">
+        <div id="loading" class="loading">Loading...</div>
+        <div id="previewWrapper" class="preview-wrapper" style="display: none;">
+            <img id="previewImage" alt="Screenshot preview">
+        </div>
+    </div>
+
+    <script src="preview.js"></script>
+</body>
+
+</html>
